@@ -1,0 +1,271 @@
+//This story was created based on a template by @Vortex.
+//Here is the link to his template:
+//https://www.khanacademy.org/computer-programming/i/5827678640963584
+//A little adventure by @dwhe24.
+//Tell me if you like this story！
+//This is Edition II, and maybe I'll make more!
+
+var page = 0; // page
+var play = []; // storage
+var clicked = false; // clicked?
+
+/** Change the scene data here: **/
+
+/** Type your story in the message slot and add the corresponding choices. Make sure to add as many outcomes as there are choices, each in the same order. Each outcome will switch to the corresponding page number in the array when its choice is clicked. Each object represents a page. **/
+
+var scenes = [ // scenes
+    { // scene data
+        message: "                      Choose Your Own Adventure II:\n                                The Scroll of the Jungle", // message
+        choices: ["Play"], // choices
+        gotos: [1] // outcomes
+    },
+    {
+        message: "    Once upon a time, there was a great and awesome Emperor,\n Kukulhan. He ruled the Jungle with peace, and believed that\n harmony was the key to sucess. You, his son, Prince Panther, agree\n with his teachings.",
+        choices: ["Continue"],
+        gotos: [2]
+    },
+    {
+        message: "    As you rise from your bed, your servant shouts: His Excellency\n wishes to see you. He may, you say. Kukulhan walks in seconds later,\n looking anxiously at you, and sits down. Panther, he says. We are in\n great trouble. He stands up and motions for you to go with him.\n    \n    How do you respond?",
+        choices: ["\"Let's see what happens!\"", "\"Ain't anything good. I leave.\""],
+        gotos: [3, 4]
+    },
+    {
+        message: "    A couple of guards accompany you to the Imperial Hall. The\nEmperor\nlooks at you and says:\nDeep in the Mangroves, there is a Library full of secrets.\nThis is your chance.\nFind the Scroll of thy Jungle and bring it back to me.\nYou will be rewarded greatly!\n    \n    What do you do?",
+        choices: ["Disagree", "Agree"],
+        gotos: [9, 5 ]
+    },
+    {
+        message: "    You disagree.\nThe Emperor smiles and sends you back. However, the Ocean \nFarlanders attack days later...\n    \n    THE END\n    \n    You were killed by Duke Lemmington in fury for not protecting the\n Jungle",
+        choices: ["Back"],
+        gotos: [0]
+    },
+    {
+        message: "    The Emperor smiles and says:\ngood, may Radioceos the Sun God bless you!\nThe guards escort you to the dock,\nand you select a boat.\nLooking around, you see only two boats.\n    \n    Which shall you take?",
+        choices: ["HXS Vindicator", "HXS Inquisitor"],
+        gotos: [6, 7]
+    },
+    {
+        message: "    You rise the sails and start to sail\n...and after a few hours,\n    you realized you have no map, you are lost.    \n    THE END\n    \n    R.I.P. You died of thirst.",
+        choices: ["Back"],
+        gotos: [0]
+    },
+    {
+        message: "    You find a broken map in the food barrels,\nand you start to sail,\nyou go for multiple hours,\nyou realized that this part of the map is too badly damaged. \"Crap!\".\n    \n    Choose a course of action.",
+        choices: ["\"Go with your instinct\"", "\"Follow the stars\""],
+        gotos: [8, 10]
+    },
+    {
+        message: "    Suddenly, a drowned spirit drags you into the ocean.\n You drowned!",
+        choices: ["BACK"],
+        gotos: [0]
+    },
+    {
+        message: "    You return to your room, and continue studying ancient scripts.\nThat night, Prime Minister Kairos sends assasins to execute you.\nYou retaliate, but were no match for their strength.\n    \n    THE END\n    \n    \"Well played, well played...\"",
+        choices: ["Back"],
+        gotos: [0]
+    },
+    {
+        message: "    You follow the stars carefully\nand see that there are only a few under the moonlight. There is a\nStarmap on the floor written in ancient language.\n    \n    What should you do?.",
+        choices: ["Sleep", "Go with the stars", "Inspect the Starmap"],
+        gotos: [11, 12, 13]
+    },
+    {
+        message: "    You sleep.\nYou close your eyes in seconds. \"Snores\". You never wake up. \nIt's a setup. Agents from the Desert Pact open holes on your ship.\nLater, you are on your way to heaven...\n    \n    THE END\n    \n    Nope, mission failed.",
+        choices: ["Back"],
+        gotos: [0]
+    },
+    {
+        message: "    You follow the stars and arrive at an island.\n\"Yes sir!\".You see some berries on the bushes.\nYou pick it and\nsudenly get attacked by a boar.\n    \n    THE END\n    \n    You were sent to the Boarland.\nThey got you.",
+        choices: ["Back"],
+        gotos: [0]
+    },
+    {
+        message: "    You inspect the the Starmap\ndand find only 2 language decoder scripts.\n    \n    Which one should you use?.",
+        choices: ["Chronigucius", "Morshevophen"],
+        gotos: [20, 14]
+    },
+    {
+        message: "    You use Morshevophen.\nIn the end, you are not able to decode the Starmap though. \nYou do see light down in the waves.\nYou here the sound of creatures and weird noises. Do\nyou dive in?",
+        choices: ["                               Yes", "No                               "],
+        gotos: [16, 15]
+    },
+    {
+        message: "    You don't, but then tentecles appear from under you.\nIt snatches you into the sea and you drown.\n    \n    THE END\n    \n    \"Lucky tentecles.\"",
+        choices: ["Back"],
+        gotos: [0]
+    },
+    {
+        message: "    You jump in but realize the waters are as cold as popsicles.\n    Just then, when all seems lost, an octopus snatches you\ninto the ocean. After looking over you, it\ndrags you down to an underwater cave, and, clearly impressed by\nyour ability,\n    it takes you to a magma pool\nwhere you get to breathe.\n    \n    Panic time! Select quickly!",
+        choices: ["Swim off", "Distract", "Dodge"],
+        gotos: [17, 18, 17]
+    },
+    {
+        message: "    The octopus calculates your movements.\nA swift grab at you gets you back.\n    \n    THE END\n    \n    You drowned.",
+        choices: ["Back"],
+        gotos: [0]
+    },
+    {
+        message: "    Expelling most of your filling with one abrupt movement,\nyou sufficiently distract the octopus long enough to escape once\nagain. As the octopus gobbles up krill, salmon, tuna, and\nseaweed, you scamper off with barely a breath...",
+        choices: ["Continue"],
+        gotos: [19]
+    },
+    {
+        message: "    Swimming up to the surface, you are safe\nfrom giant octopuses. You find an island, and chill for the rest of your life.\nYou don't live for long though.\n    \n    THE END\n    \n    Congratulations. You've lost the game.",
+        choices: ["Back"],
+        gotos: [0]
+    },
+    {
+        message: "    You immediately start to decode and find a pattern.\nUh-huh, A is C, and numbers are themselves squared and.... After\n you decode it, \nYou go to the coordinates and find the Mangroves with the Library.\n    \n    A huge Vine-Guard charges out..",
+        choices: ["\"Retreat!\"", "\"I shall hold my fortified\nposition!\""],
+        gotos: [21, 22]
+    },
+    {
+        message: "    Frightened,\nyou retreat back.\n    Unfortunately, the branches are too thick and you get stuck.\nYou get devoured.\n    \n    THE END\n    \n    Yummy Prince!",
+        choices: ["Back"],
+        gotos: [0]
+    },
+    {
+        message: "    You jump over the beast and start running.\nAs you go, you reach the large library.\nYou find a golden and green book with \nancient scripts of Jungle Origins inside.\n    \n    THE END\n    \n    \"You did it!\"",
+        choices: ["You won!"],
+        gotos: [0]
+    }
+];
+
+/** Change the background here: **/
+
+/** Add whatever you like! Any graphic or pattern will do. **/
+
+for (var i = 0; i < 300; i++) { // gradient background
+    strokeWeight(2); // line thickness
+    stroke(lerpColor(color(135, 20, 35), color(35, 35, 35), i/300)); // blended stroke
+    line(0, i * 2, 400, i * 2 - 200); // blended line
+}
+for (var i = 0; i < 150; i++) {
+    pushMatrix(); // push matrix
+    rotate(random(37, 53)); // rotate axis
+    translate(random(10, 550), random(-7, 7)); // translate to rect
+    rotate(random(0, 360)); // rotate rect
+    
+    strokeWeight(1); // line thickness
+    stroke(255, 200, 200, 5); // pink stroke
+    fill(255, 200, 200, 7); // fill pink
+    rect(0, 0, random(3, 10), random(5, 13)); // pink rect
+    popMatrix(); // pop matrix
+}
+
+var gradient = get(0, 0, 400, 400); // get background
+
+/** This is the button. **/
+
+/** The button compiles the choices and outcomes and divides itself into the needed number of slots for each. Each slot/choice gives a different outcome. It's basically a button that can turn into a bunch of other buttons at the same time when needed. **/
+
+var button = function(x, y, width, height, choices, gotos) { // button
+    this.x = x; // x
+    this.y = y; // y
+    this.width = width; // width
+    this.height = height; // height
+    this.choices = choices; // choices
+    this.gotos = gotos; // gotos
+};
+button.prototype.display = function() { // display button
+    pushMatrix(); // push matrix
+    translate(this.x, this.y); // translate
+    
+    /** This is the button graphic **/
+    
+    /** This lists each choice as a separate button and draws it accordingly. **/
+    
+    noFill(); // no fill
+    strokeWeight(1); // line thickness
+    stroke(130, 130, 130); // stroke grey
+    rect(0, 0, this.width, this.height, 3); // grey border
+    
+    for (var i = 0; i < this.choices.length; i++) { // for every choice
+        textAlign(CENTER, CENTER); // align text
+        
+        textFont(createFont("trebuchet ms"), 12); // text font and size
+        fill(175, 175, 175); // fill white
+        text(this.choices[i], this.width/this.choices.length * (i + 0.5), this.height/2); // white choices
+    }
+    popMatrix(); // pop matrix
+    
+    /** These are the collisions. */
+    
+    /** These determine how many buttons there are and evenly distribute clicking boundaries to each. **/
+    
+    for (var i = 0; i < this.choices.length; i++) { // for every choice
+        if (this.touched(mouseX, mouseY, i)) { // if touched by mouse
+            noStroke(); // no stroke
+            fill(200, 200, 200, 10); // fill white
+            rect(this.x + (this.width/this.choices.length * i) + 3, this.y + 3, this.width/this.choices.length - 6, this.height - 6); // white highlight
+            
+            if (clicked) { // if clicked
+                play[page].string = ""; // reset story of page
+                page = this.gotos[i]; // page equals corresponding goto
+                frameCount = 0; // frame count equals 0
+            }
+        }
+    }
+};
+button.prototype.touched = function(x, y, goto) { // button touched?
+    /** This is the nitty gritty stuff that determines the boundaries of each button. **/
+    
+    return x > this.x + (this.width/this.choices.length * goto) && x < this.x + (this.width/this.choices.length * (goto + 1)) && y > this.y && y < this.y + this.height; // return true or false depending on boundaries
+};
+
+/** This is the scene. **/
+
+/** This where everything is put together into a page. It even has a cool little typing function! **/
+
+var scene = function(message) { // scene
+    this.message = message; // message
+    this.string = message[0]; // story
+    
+    frameCount = 0; // frame count equals 0
+};
+scene.prototype.display = function() { // display scene
+    pushMatrix(); // push matrix
+    textAlign(LEFT, CENTER); // align text
+    
+    textFont(createFont("trebuchet ms"), 12); // text font and size
+    fill(175, 175, 175); // fill white
+    text(this.string, 25, 167); // white story
+    text("© 4x²", 363, 388); // white copyright (don't change pls)
+    
+    var button1 = new button(25, 325, 350, 50, scenes[page].choices, scenes[page].gotos); // new button
+    
+    button1.display(); // display button
+    popMatrix(); // pop matrix
+    
+    /** After resetting frameCount at the beginning of each scene, this if statement uses it to add a letter every frame, resulting in the story being typed out really fast! **/
+    
+    if (frameCount < this.message.length) { // if frame count is less than message length
+        this.string += this.message[frameCount]; // add new message letter
+    }
+};
+
+/** This is the scene storage. **/
+
+/** Every scene in the game is loaded in here for quick and easy access. **/
+
+for (var i in scenes) { // for every scene
+    play.push(new scene(scenes[i].message)); // add new scene to play
+}
+
+/** Time to start everything running! **/
+
+draw = function() { // loop
+    pushMatrix(); // push matrix
+    scale(width/400, height/400); // scale based on canvas size
+    
+    image(gradient, 0, 0, 400, 400); // background
+    
+    play[page].display(); // display play data
+    popMatrix(); // pop matrix
+    
+    clicked = false; // clicked equals false
+};
+
+mouseClicked = function() { // mouse clicked?
+    clicked = true; // clicked equals true
+};
